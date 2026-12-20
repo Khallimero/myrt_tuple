@@ -54,6 +54,10 @@ protected:
     void computeBeerColor(Color& c,const Hit& h)const;
 
 public:
+    const Camera* getCamera()const
+    {
+        return &cam;
+    }
     const PhotonMap* getPhotonMap()const
     {
         return &photonMap;

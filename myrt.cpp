@@ -67,55 +67,52 @@ void setAlarm(int timer=ALARM_TIMER);
 
 void alarmHandler(int sig)
 {
-    AutoLock lock(&Renderer::Monitored,false);
-    if(lock.isLocked())
+    switch(sig)
     {
-        switch(sig)
+    case SIGALRM:
+    {
+        AutoLock lock(&Renderer::Monitored,false);
+        if(lock.isLocked())
         {
-        case SIGALRM:
             for(int i=0; i<Renderer::Monitored._count(); i++)
             {
-                AutoLock autolock(Renderer::Monitored[i],false);
-                const Renderer* rnd=(const Renderer*)autolock.getLockable();
-                if(rnd!=NULL&&autolock.isLocked())
+                const Renderer* rnd=Renderer::Monitored[i];
+                if(rnd!=NULL&&rnd->trylock()==0)
                 {
                     switch(rnd->getRenderingProgress())
                     {
                     case Init:
+                    case Complete:
                         break;
                     case Photon:
                         fprintf(stdout,"[%d] Computing photon map (%d/%d)\n",i,rnd->getProgressCount(),rnd->getPhotonIteratorSteps());
                         break;
                     case Rendering:
-                        if(rnd->getPicture()!=NULL)
-                        {
-                            time_t span=time(NULL)-rnd->getStartTime();
-                            if(span<2)break;
-                            int prg=rnd->getRndProgressCount();
-                            int size=rnd->getPicture()->width()*rnd->getPicture()->height();
-                            double pct=(double)prg/size;
-                            double pps=(double)prg/span;
-                            double spp=span/(double)prg;
-                            time_t eta=(time_t)(prg>0?rnd->getStartTime()+span/pct:0L);
-                            fprintf(stdout,"[%d] Rendering %d/%d (%.2f%%) %d%s ETA %s",
-                                    i,prg,size,(float)pct*100.,prg>0?(int)MAX(pps,spp):0,pps>spp||prg==0?"pps":"spp",prg>0?ctime(&eta):"Unknown\n");
-                        }
-                        else
-                            fprintf(stdout,"[%d] Rendering pixel %d\n",i,rnd->getRndProgressCount());
-                        break;
-                    case Complete:
+                        time_t span=time(NULL)-rnd->getStartTime();
+                        if(span<2)break;
+                        int prg=rnd->getRndProgressCount();
+                        int size=rnd->getCamera()->getVaX().getNb()*rnd->getCamera()->getVaY().getNb();
+                        double pct=(double)prg/size;
+                        double pps=(double)prg/span;
+                        double spp=span/(double)prg;
+                        time_t eta=(time_t)(prg>0?rnd->getStartTime()+span/pct:0L);
+                        fprintf(stdout,"[%d] Rendering %d/%d (%.2f%%) %d%s ETA %s",
+                                i,prg,size,(float)pct*100.,prg>0?(int)MAX(pps,spp):0,pps>spp||prg==0?"pps":"spp",prg>0?ctime(&eta):"Unknown\n");
                         break;
                     }
                     fflush(stdout);
+                    rnd->unlock();
                 }
             }
-
-            setAlarm();
-        default:
-            break;
         }
+
+        setAlarm();
+    }
+    default:
+        break;
     }
 }
+
 void setHandler(int signum,void (*hdl)(int))
 {
     struct sigaction action;
