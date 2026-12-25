@@ -86,7 +86,7 @@ void Picture::write(FILE *f,const char* fmt)const
 
 void Picture::buildFromFile(FILE* f)
 {
-    char fmt[2];
+    char fmt[3];
     fscanf(f,"%s",fmt);
     if(strcmp(fmt,"P3")==0||strcmp(fmt,"P6")==0)
     {
