@@ -108,7 +108,7 @@ void buildScene(Scene& world)
 
     Shape* s=new CustomIsoSurface(SphereSpiralsFunction,size,
                                   new SubShape(new Sphere(Rmajor+Rminor+EPSILON*2.0),
-                                          new Sphere(Rmajor-Rminor-EPSILON*2.0)),
+                                      new Sphere(Rmajor-Rminor-EPSILON*2.0)),
                                   Mark(ct,rot));
     //Shape *s=new Sphere((Rmajor+Rminor)*size,Mark(ct,rot));
     s->setTexture(new CloudPattern(new BasicTexture(BRUN*0.9),
