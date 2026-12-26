@@ -234,7 +234,7 @@ public:
     {
         _free();
         this->_reserve(that.nb,false);
-        for(int i=0; i<this->nb; i++)
+        for(int i=0; i<that.nb; i++)
             this->tab[i]=that.tab[i];
         this->nb=that.nb;
 
