@@ -74,7 +74,7 @@ Shape* ShapeBuilder<1>::getBoxedInstance(const Mark& mk,
         {
             Tuple<int,1> _i=it.getTuple();
             Point o=_getPoint(_i,prim,mk);
-            shape->addSphere(SmartPointer<Sphere>(new Sphere(getRad()*prim->getRad(_getAngle(_i)),Mark(o))));
+            shape->addSphere(new Sphere(getRad()*prim->getRad(_getAngle(_i)),Mark(o)));
         }
 
         shape->trim();

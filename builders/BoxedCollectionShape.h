@@ -12,7 +12,7 @@ public:
     virtual ~BoxedCollectionShape();
 
 public:
-    void addSphere(SmartPointer<Sphere> s);
+    void addSphere(Sphere* s);
 
 public:
     virtual bool isInside(const Point& p,double e=0.0)const;

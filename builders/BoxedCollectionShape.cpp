@@ -54,18 +54,18 @@ bool BoxedCollectionShape::isInside(const Point& p,double e)const
     return false;
 }
 
-void BoxedCollectionShape::addSphere(SmartPointer<Sphere> s)
+void BoxedCollectionShape::addSphere(Sphere* s)
 {
     for(int i=0; i<shapes.count(); i++)
     {
         if(shapes[i]->getBox()->getMark().getOrig().dist(s->getMark().getOrig())+s->getRadius()<radius)
         {
-            shapes[i]->add(SmartPointer<Shape>(s.detach()));
+            shapes[i]->add(SmartPointer<Shape>(s));
             return;
         }
     }
 
     ShapeCollection *col=new ShapeCollection(SmartPointer<Shape>(new Sphere(MAX(radius,s->getRadius()+EPSILON),s->getMark())));
-    col->add(SmartPointer<Shape>(s.detach()));
+    col->add(SmartPointer<Shape>(s));
     shapes.add(col);
 }
