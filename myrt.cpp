@@ -89,15 +89,17 @@ void alarmHandler(int sig)
                         break;
                     case Rendering:
                         time_t span=time(NULL)-rnd->getStartTime();
-                        if(span<2)break;
-                        int prg=rnd->getRndProgressCount();
-                        int size=rnd->getCamera()->getVaX().getNb()*rnd->getCamera()->getVaY().getNb();
-                        double pct=(double)prg/size;
-                        double pps=(double)prg/span;
-                        double spp=span/(double)prg;
-                        time_t eta=(time_t)(prg>0?rnd->getStartTime()+span/pct:0L);
-                        fprintf(stdout,"[%d] Rendering %d/%d (%.2f%%) %d%s ETA %s",
-                                i,prg,size,(float)pct*100.,prg>0?(int)MAX(pps,spp):0,pps>spp||prg==0?"pps":"spp",prg>0?ctime(&eta):"Unknown\n");
+                        if(span>1)
+                        {
+                            int prg=rnd->getRndProgressCount();
+                            int size=rnd->getCamera()->getVaX().getNb()*rnd->getCamera()->getVaY().getNb();
+                            double pct=(double)prg/size;
+                            double pps=(double)prg/span;
+                            double spp=span/(double)prg;
+                            time_t eta=(time_t)(prg>0?rnd->getStartTime()+span/pct:0L);
+                            fprintf(stdout,"[%d] Rendering %d/%d (%.2f%%) %d%s ETA %s",
+                                    i,prg,size,(float)pct*100.,prg>0?(int)MAX(pps,spp):0,pps>spp||prg==0?"pps":"spp",prg>0?ctime(&eta):"Unknown\n");
+                        }
                         break;
                     }
                     fflush(stdout);

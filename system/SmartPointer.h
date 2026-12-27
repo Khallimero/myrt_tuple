@@ -2,19 +2,19 @@
 
 #include <stdlib.h>
 
-template <typename T> class _SmartPointer
+template <typename T> class Pointer
 {
 public:
-    _SmartPointer(T* t=NULL)
+    Pointer(T* t=NULL)
     {
         this->t=t;
     }
-    virtual ~_SmartPointer()
+    virtual ~Pointer()
     {
     }
 
 public:
-    bool operator==(const _SmartPointer<T>& that)const
+    bool operator==(const Pointer<T>& that)const
     {
         return this->getPointer()==that.getPointer();
     }
@@ -61,14 +61,14 @@ protected:
     T* t;
 };
 
-template <typename T> class SmartPointer:public _SmartPointer<T>
+template <typename T> class SmartPointer:public Pointer<T>
 {
 public:
-    SmartPointer(T* t=NULL):_SmartPointer<T>(t)
+    SmartPointer(T* t=NULL):Pointer<T>(t)
     {
         this->nb_ref=(t==NULL?NULL:new unsigned int(1));
     }
-    SmartPointer(const SmartPointer<T> &that):_SmartPointer<T>(NULL)
+    SmartPointer(const SmartPointer<T> &that):Pointer<T>(NULL)
     {
         this->nb_ref=NULL;
         *this=that;
@@ -87,13 +87,16 @@ public:
 
     SmartPointer<T>&  operator=(const SmartPointer<T> &that)
     {
-        _free();
+        if(this->nb_ref!=that.nb_ref)
+        {
+            _free();
 
-        this->t=that.t;
-        this->nb_ref=that.nb_ref;
+            this->t=that.t;
+            this->nb_ref=that.nb_ref;
 
-        if(nb_ref!=NULL)
-            (*nb_ref)++;
+            if(nb_ref!=NULL)
+                (*nb_ref)++;
+        }
 
         return *this;
     }
@@ -103,7 +106,7 @@ public:
         _free(false);
         nb_ref=NULL;
 
-        return _SmartPointer<T>::_detach();
+        return Pointer<T>::_detach();
     }
 
 protected:
@@ -124,10 +127,10 @@ protected:
     unsigned int *nb_ref;
 };
 
-template <typename T> class LocalPointer:public _SmartPointer<T>
+template <typename T> class LocalPointer:public Pointer<T>
 {
 public:
-    LocalPointer(T* t=NULL):_SmartPointer<T>(t)
+    LocalPointer(T* t=NULL):Pointer<T>(t)
     {
     }
     virtual ~LocalPointer()
@@ -139,6 +142,6 @@ public:
 public:
     T* detach()
     {
-        return _SmartPointer<T>::_detach();
+        return Pointer<T>::_detach();
     }
 };

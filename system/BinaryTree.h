@@ -57,7 +57,7 @@ public:
     void copyTo(BinaryTree* that)const
     {
         that->clear();
-        if(_root)that->_root=new _BinaryTreeNode(_root,that);
+        if(_root)that->_root=new BinaryTreeNode(_root,that);
     }
 
     BinaryTree& add(const BinaryTree& that,bool replace=false)
@@ -110,7 +110,7 @@ public:
 
     T* cfind(T* t)const
     {
-        _BinaryTreeNode* _node=_find(t);
+        BinaryTreeNode* _node=_find(t);
         return _node?_node->data():NULL;
     }
 
@@ -122,14 +122,14 @@ public:
 
     T* insert(T* t,bool replace=false)
     {
-        return _BinaryTreeNode::insert(t,this,&_root,replace);
+        return BinaryTreeNode::insert(t,this,&_root,replace);
     }
 
     T* take(T* t=NULL)
     {
         if(t==NULL)t=current();
         if(t==NULL)return NULL;
-        _BinaryTreeNode* node=_BinaryTreeNode::remove(t,&_root);
+        BinaryTreeNode* node=BinaryTreeNode::remove(t,&_root);
         if(node)
         {
             T* data=node->data();
@@ -144,7 +144,7 @@ public:
     {
         if(t==NULL)t=current();
         if(t==NULL)return false;
-        _BinaryTreeNode* node=_BinaryTreeNode::remove(t,&_root);
+        BinaryTreeNode* node=BinaryTreeNode::remove(t,&_root);
         if(node)
         {
             delete node;
@@ -170,13 +170,13 @@ public:
 
     T* min()const
     {
-        _BinaryTreeNode* crtNode=_BinaryTreeNode::firstNode(_root);
+        BinaryTreeNode* crtNode=BinaryTreeNode::firstNode(_root);
         return crtNode?crtNode->data():NULL;
     }
 
     T* max()const
     {
-        _BinaryTreeNode* crtNode=_BinaryTreeNode::lastNode(_root);
+        BinaryTreeNode* crtNode=BinaryTreeNode::lastNode(_root);
         return crtNode?crtNode->data():NULL;
     }
 
@@ -189,13 +189,13 @@ public:
 
     inline T* first()
     {
-        _currentNode=_BinaryTreeNode::firstNode(_root);
+        _currentNode=BinaryTreeNode::firstNode(_root);
         return current();
     }
 
     inline T* last()
     {
-        _currentNode=_BinaryTreeNode::lastNode(_root);
+        _currentNode=BinaryTreeNode::lastNode(_root);
         return current();
     }
 
@@ -215,7 +215,7 @@ public:
         }
         else
         {
-            _BinaryTreeNode* lastNode=NULL;
+            BinaryTreeNode* lastNode=NULL;
             while(_currentNode&&_currentNode->right()==lastNode)
             {
                 lastNode=_currentNode;
@@ -239,7 +239,7 @@ public:
         }
         else
         {
-            _BinaryTreeNode* lastNode=NULL;
+            BinaryTreeNode* lastNode=NULL;
             while(_currentNode&&_currentNode->left()==lastNode)
             {
                 lastNode=_currentNode;
@@ -253,21 +253,21 @@ public:
     }
 
 protected:
-    class _BinaryTreeNode
+    class BinaryTreeNode
     {
         friend class BinaryTree;
     public:
-        _BinaryTreeNode(T* data,BinaryTree* tree)
+        BinaryTreeNode(T* data,BinaryTree* tree)
         {
             _init(data,tree);
         }
-        _BinaryTreeNode(const _BinaryTreeNode* that,BinaryTree* tree)
+        BinaryTreeNode(const BinaryTreeNode* that,BinaryTree* tree)
         {
             _init(that->data(),tree,that->balance());
-            if(that->left())setLeft(new _BinaryTreeNode(that->left(),tree));
-            if(that->right())setRight(new _BinaryTreeNode(that->right(),tree));
+            if(that->left())setLeft(new BinaryTreeNode(that->left(),tree));
+            if(that->right())setRight(new BinaryTreeNode(that->right(),tree));
         }
-        virtual ~_BinaryTreeNode()
+        virtual ~BinaryTreeNode()
         {
             if(_left)delete _left;
             if(_right)delete _right;
@@ -297,29 +297,29 @@ protected:
             _balance=balance;
         }
 
-        inline _BinaryTreeNode* left()const
+        inline BinaryTreeNode* left()const
         {
             return _left;
         }
-        inline void setLeft(_BinaryTreeNode* left)
+        inline void setLeft(BinaryTreeNode* left)
         {
             _left=left;
             if(_left)_left->setUp(this);
         }
-        inline _BinaryTreeNode* right()const
+        inline BinaryTreeNode* right()const
         {
             return _right;
         }
-        inline void setRight(_BinaryTreeNode* right)
+        inline void setRight(BinaryTreeNode* right)
         {
             _right=right;
             if(_right)_right->setUp(this);
         }
-        inline _BinaryTreeNode* up()const
+        inline BinaryTreeNode* up()const
         {
             return _up;
         }
-        inline void setUp(_BinaryTreeNode* up)
+        inline void setUp(BinaryTreeNode* up)
         {
             _up=up;
         }
@@ -336,17 +336,17 @@ protected:
         }
 
     public:
-        static T* insert(T* data,BinaryTree* tree,_BinaryTreeNode** node,bool replaceData=false,int* balance=NULL)
+        static T* insert(T* data,BinaryTree* tree,BinaryTreeNode** node,bool replaceData=false,int* balance=NULL)
         {
             if((*node)==NULL)
             {
-                (*node)=new _BinaryTreeNode(data,tree);
+                (*node)=new BinaryTreeNode(data,tree);
                 tree->_currentNode=(*node);
                 if(balance)(*balance)=1;
                 return data;
             }
             int cmp=tree->compareItems((*node)->data(),data);
-            _BinaryTreeNode* replacementNode=NULL;
+            BinaryTreeNode* replacementNode=NULL;
             int balanceDelta=0;
             if(cmp<0)
             {
@@ -385,7 +385,7 @@ protected:
             return data;
         }
 
-        static _BinaryTreeNode* remove(T* data,_BinaryTreeNode** node,int* balance=NULL)
+        static BinaryTreeNode* remove(T* data,BinaryTreeNode** node,int* balance=NULL)
         {
             if((*node)==NULL)
             {
@@ -393,8 +393,8 @@ protected:
                 return NULL;
             }
             int cmp=(*node)->tree()->compareItems((*node)->data(),data);
-            _BinaryTreeNode* replacementNode=NULL;
-            _BinaryTreeNode* removedNode=NULL;
+            BinaryTreeNode* replacementNode=NULL;
+            BinaryTreeNode* removedNode=NULL;
             int balanceDelta=0;
             if(cmp<0)
             {
@@ -431,7 +431,7 @@ protected:
             }
             else
             {
-                _BinaryTreeNode* firstNode=_BinaryTreeNode::firstNode((*node)->right());
+                BinaryTreeNode* firstNode=BinaryTreeNode::firstNode((*node)->right());
                 data=(*node)->data();
                 (*node)->setData(firstNode->data());
                 firstNode->setData(data);
@@ -453,9 +453,9 @@ protected:
         }
 
     protected:
-        static inline _BinaryTreeNode* _removeLastNode(_BinaryTreeNode** node,int* balance=NULL)
+        static inline BinaryTreeNode* _removeLastNode(BinaryTreeNode** node,int* balance=NULL)
         {
-            _BinaryTreeNode* removedNode=NULL;
+            BinaryTreeNode* removedNode=NULL;
             if((*node)->left()==NULL)
             {
                 removedNode=(*node);
@@ -465,7 +465,7 @@ protected:
                 if(balance)(*balance)=-1;
                 return removedNode;
             }
-            _BinaryTreeNode* replacementNode=(*node)->left();
+            BinaryTreeNode* replacementNode=(*node)->left();
             int balanceDelta=0;
             removedNode=_removeLastNode(&replacementNode,&balanceDelta);
             (*node)->setLeft(replacementNode);
@@ -483,7 +483,7 @@ protected:
             return removedNode;
         }
 
-        static _BinaryTreeNode* _balanceNode(_BinaryTreeNode* node)
+        static BinaryTreeNode* _balanceNode(BinaryTreeNode* node)
         {
             if(node->balance()>1)
             {
@@ -512,10 +512,10 @@ protected:
             return node;
         }
 
-        static _BinaryTreeNode* _rotateLeft(_BinaryTreeNode* node)
+        static BinaryTreeNode* _rotateLeft(BinaryTreeNode* node)
         {
             int balance=node->balance();
-            _BinaryTreeNode* right=node->right();
+            BinaryTreeNode* right=node->right();
             int rightBalance=right->balance();
             node->setRight(right->left());
             right->setLeft(node);
@@ -525,10 +525,10 @@ protected:
             return right;
         }
 
-        static _BinaryTreeNode* _rotateRight(_BinaryTreeNode* node)
+        static BinaryTreeNode* _rotateRight(BinaryTreeNode* node)
         {
             int balance=node->balance();
-            _BinaryTreeNode* left=node->left();
+            BinaryTreeNode* left=node->left();
             int leftBalance=left->balance();
             node->setLeft(left->right());
             left->setRight(node);
@@ -539,7 +539,7 @@ protected:
         }
 
     public:
-        static inline _BinaryTreeNode* firstNode(_BinaryTreeNode* node)
+        static inline BinaryTreeNode* firstNode(BinaryTreeNode* node)
         {
             if(node==NULL)return NULL;
             while(node->left())
@@ -547,7 +547,7 @@ protected:
             return node;
         }
 
-        static inline _BinaryTreeNode* lastNode(_BinaryTreeNode* node)
+        static inline BinaryTreeNode* lastNode(BinaryTreeNode* node)
         {
             if(node==NULL)return NULL;
             while(node->right())
@@ -565,14 +565,14 @@ protected:
             _tree->_incCount();
         }
 
-        _BinaryTreeNode *_left,*_right,*_up;
+        BinaryTreeNode *_left,*_right,*_up;
         int _balance;
         BinaryTree* _tree;
         T* _data;
     };
 
 protected:
-    void _addTo(BinaryTree* that,const _BinaryTreeNode* crtNode,bool replace=false)const
+    void _addTo(BinaryTree* that,const BinaryTreeNode* crtNode,bool replace=false)const
     {
         if(crtNode==NULL)return;
         that->insert(crtNode->data(),replace);
@@ -580,7 +580,7 @@ protected:
         _addTo(that,crtNode->right(),replace);
     }
 
-    void _subTo(BinaryTree* that,const _BinaryTreeNode* crtNode)const
+    void _subTo(BinaryTree* that,const BinaryTreeNode* crtNode)const
     {
         if(crtNode==NULL)return;
         _subTo(that,crtNode->left());
@@ -588,16 +588,16 @@ protected:
         that->remove(crtNode->data());
     }
 
-    bool _containsAll(const _BinaryTreeNode* crtNode,const BinaryTree& that)const
+    bool _containsAll(const BinaryTreeNode* crtNode,const BinaryTree& that)const
     {
         if(crtNode==NULL)return true;
         if(that._find(crtNode->data())==NULL)return false;
         return _containsAll(crtNode->left(),that)&&_containsAll(crtNode->right(),that);
     }
 
-    _BinaryTreeNode* _find(const T* t)const
+    BinaryTreeNode* _find(const T* t)const
     {
-        _BinaryTreeNode* crtNode=_root;
+        BinaryTreeNode* crtNode=_root;
         while(crtNode)
         {
             int cmp=compareItems(t,crtNode->data());
@@ -607,7 +607,7 @@ protected:
         return NULL;
     }
 
-    void _walk(_BinaryTreeNode* crtNode,void (*fct)(const T* t))const
+    void _walk(BinaryTreeNode* crtNode,void (*fct)(const T* t))const
     {
         if(crtNode==NULL)return;
         _walk(crtNode->left(),fct);
@@ -615,7 +615,7 @@ protected:
         _walk(crtNode->right(),fct);
     }
 
-    void _walk(_BinaryTreeNode* crtNode,void (T::*fct)())const
+    void _walk(BinaryTreeNode* crtNode,void (T::*fct)())const
     {
         if(crtNode==NULL)return;
         _walk(crtNode->left(),fct);
@@ -623,7 +623,7 @@ protected:
         _walk(crtNode->right(),fct);
     }
 
-    void _walk(_BinaryTreeNode* crtNode,void (T::*fct)()const)const
+    void _walk(BinaryTreeNode* crtNode,void (T::*fct)()const)const
     {
         if(crtNode==NULL)return;
         _walk(crtNode->left(),fct);
@@ -650,8 +650,8 @@ protected:
     }
 
 protected:
-    _BinaryTreeNode* _root;
-    _BinaryTreeNode* _currentNode;
+    BinaryTreeNode* _root;
+    BinaryTreeNode* _currentNode;
     bool _autoDelete;
     int _count;
 
