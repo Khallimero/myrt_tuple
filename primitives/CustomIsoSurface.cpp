@@ -2,7 +2,7 @@
 
 CustomIsoSurface::CustomIsoSurface(double (*fct)(const Point& p),
                                    double size,
-                                   const Shape* box,
+                                   SmartPointer<const Shape> box,
                                    const Mark& mk)
     :IsoSurface(size,box,mk)
 {

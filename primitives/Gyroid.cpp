@@ -4,7 +4,7 @@
 
 Gyroid::Gyroid(double c,
                double size,
-               const Shape* box,
+               SmartPointer<const Shape> box,
                const Mark& mk)
     :IsoSurface(size,box,mk)
 {

@@ -7,7 +7,7 @@ class Gyroid:public IsoSurface
 public:
     Gyroid(double c,
            double size,
-           const Shape* box,
+           SmartPointer<const Shape> box,
            const Mark& mk=Mark::Ref);
     virtual ~Gyroid();
 
