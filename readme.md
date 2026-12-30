@@ -2,8 +2,6 @@
 
 **myrt_tuple** is a native C++ ray-tracing engine for generating images from procedurally defined 3D scenes, with extensive geometry/material experimentation support, CPU multithreading, optional photon mapping, and selective OpenCL mesh acceleration. It is primarily an experimentation and rendering project, not a GUI application: scene geometry, cameras, materials, and render settings are defined in C++ source, compiled into the executable, and rendered to a PPM image.
 
-The currently selected scene is mobiustore.scn, which renders at 1280×1024.
-
 ## Functional features
 
 ### Scene and geometry construction
@@ -68,5 +66,5 @@ The core path is visible in `computeRays()` and `computeColors()`.
 - `Thread.cpp` implements thread creation, joining, cancellation, and worker-count detection.
 - OpenCL 1.2 infrastructure exists in `system/`, particularly for PLY mesh intersection acceleration. **The main renderer is CPU/pthread-based, not a fully GPU-rendered implementation.**
 
-### Reproducibility and diagnostics
+### Reproductibility and diagnostics
 Scenes receive a random seed, which is included in the output filename. The default seed is time-based, but can be fixed at compile time with `RSEED`. Linux resource and `/proc` statistics are printed when the program exits.
