@@ -31,6 +31,8 @@
 
 The active `mobiustore.scn` demonstrates several of these features together: a reflective Möbius torus, refractive/translucent torus knots, a procedurally textured and bump-mapped plane, and a spherical area light.
 
+![Mobius tore](scenes/samples/mobiustore.jpg)
+
 ## Technical architecture
 
 ### Build and language
@@ -68,3 +70,11 @@ The core path is visible in `computeRays()` and `computeColors()`.
 
 ### Reproductibility and diagnostics
 Scenes receive a random seed, which is included in the output filename. The default seed is time-based, but can be fixed at compile time with `RSEED`. Linux resource and `/proc` statistics are printed when the program exits.
+
+## Samples
+
+![Chess game](scenes/samples/chess.jpg)
+
+![Stanford dragon](scenes/samples/glass_dragon_bm.jpg)
+
+![Villarceau circles](scenes/samples/villarceau.jpg)
